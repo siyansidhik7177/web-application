@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Assistant Authentication</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#4f46e5,#7c3aed,#ec4899,#06b6d4);
+    background-size:400% 400%;
+    animation:gradient 15s ease infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    animation:float 10s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:-80px;
+    left:-50px;
+}
+
+.circle:nth-child(2){
+    width:180px;
+    height:180px;
+    bottom:-50px;
+    right:50px;
+    animation-delay:3s;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-30px);
+    }
+}
+
+.auth-container{
+    width:950px;
+    height:600px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.left-panel{
+    flex:1;
+    color:white;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-panel h1{
+    font-size:48px;
+    font-weight:700;
+}
+
+.left-panel p{
+    margin:25px 0;
+    line-height:1.8;
+}
+
+.feature{
+    margin:15px 0;
+}
+
+.right-panel{
+    flex:1;
+    background:white;
+    padding:50px;
+    position:relative;
+}
+
+.form-box{
+    width:100%;
+}
+
+.form-control{
+    border-radius:15px;
+    padding:14px;
+    margin-bottom:15px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 0 0.2rem rgba(124,58,237,0.25);
+}
+
+.btn-gradient{
+    width:100%;
+    border:none;
+    padding:14px;
+    border-radius:15px;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);
+    transition:0.3s;
+}
+
+.btn-gradient:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(99,102,241,0.4);
+}
+
+.social-btn{
+    border-radius:12px;
+}
+
+.toggle{
+    color:#7c3aed;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box i{
+    position:absolute;
+    right:18px;
+    top:18px;
+    cursor:pointer;
+    color:#666;
+}
+
+#registerForm{
+    display:none;
+}
+
+@media(max-width:900px){
+    .auth-container{
+        flex-direction:column;
+        width:95%;
+        height:auto;
+    }
+
+    .left-panel{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="auth-container">
+
+    <div class="left-panel">
+
+        <h1>🚀 Launch Your Career</h1>
+
+        <p>
+            Use AI-powered tools to analyze resumes,
+            prepare for interviews, and discover
+            opportunities tailored for you.
+        </p>
+
+        <div class="feature">✅ Resume Analyzer</div>
+        <div class="feature">✅ AI Interview Coach</div>
+        <div class="feature">✅ Career Advisor</div>
+        <div class="feature">✅ Smart Job Matching</div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <!-- Login -->
+<div id="loginForm" class="form-box">
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <h2 class="mb-4">Welcome Back 👋</h2>
+
+        <input type="text"
+               name="username"
+               class="form-control"
+               placeholder="Username"
+               required>
+
+        <div class="password-box">
+            <input type="password"
+                   name="password"
+                   class="form-control password"
+                   placeholder="Password"
+                   required>
+
+            <i class="fa-solid fa-eye"
+               onclick="togglePassword(this)"></i>
+        </div>
+
+        <div class="d-flex justify-content-between mb-3">
+            <div>
+                <input type="checkbox"> Remember me
+            </div>
+
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-gradient">
+            Sign In
+        </button>
+
+    </form>
+
+    <p class="text-center mt-4">
+        Don't have an account?
+        <span class="toggle" onclick="showRegister()">
+            Register
+        </span>
+    </p>
+
+</div>
+
+            <div class="text-center mt-4">
+                <p>Or continue with</p>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light border flex-fill social-btn">
+                        <i class="fab fa-google"></i>
+                    </button>
+
+                    <button class="btn btn-light border flex-fill social-btn">
+                        <i class="fab fa-linkedin"></i>
+                    </button>
+
+                    <button class="btn btn-light border flex-fill social-btn">
+                        <i class="fab fa-github"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+<!-- Register -->
+<div id="registerForm" class="form-box" style="display:none;">
+
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <h2 class="mb-4">Create Account ✨</h2>
+
+        <input type="text"
+               name="username"
+               class="form-control"
+               placeholder="Username"
+               required>
+
+        <input type="email"
+               name="email"
+               class="form-control"
+               placeholder="Email"
+               required>
+
+        <div class="password-box">
+            <input type="password"
+                   name="password"
+                   class="form-control password"
+                   placeholder="Password"
+                   required>
+
+            <i class="fa-solid fa-eye"
+               onclick="togglePassword(this)"></i>
+        </div>
+
+        <div class="password-box">
+            <input type="password"
+                   name="confirm_password"
+                   class="form-control password"
+                   placeholder="Confirm Password"
+                   required>
+
+            <i class="fa-solid fa-eye"
+               onclick="togglePassword(this)"></i>
+        </div>
+
+        <button type="submit" class="btn-gradient">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="text-center mt-4">
+        Already have an account?
+        <span class="toggle" onclick="showLogin()">
+            Login
+        </span>
+    </p>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showRegister(){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("registerForm").style.display="block";
+}
+
+function showLogin(){
+    document.getElementById("registerForm").style.display="none";
+    document.getElementById("loginForm").style.display="block";
+}
+
+function togglePassword(icon){
+    const input=icon.previousElementSibling;
+
+    if(input.type==="password"){
+        input.type="text";
+        icon.classList.replace("fa-eye","fa-eye-slash");
+    }else{
+        input.type="password";
+        icon.classList.replace("fa-eye-slash","fa-eye");
+    }
+}
+</script>
+
+</body>
+</html>

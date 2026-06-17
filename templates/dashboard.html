@@ -314,10 +314,19 @@ body{
 
             <h4>Resume Uploaded Successfully</h4>
 
-            <p class="text-muted">
-                Your resume is ready for analysis.
-            </p>
+           <p class="text-secondary">
+    <i class="fas fa-clock"></i>
+    <p>
+    <strong>{{ resume_name }}</strong>
+</p>
 
+<p class="text-secondary">
+    <i class="fas fa-clock"></i>
+    Last Updated:
+    {{ latest_resume.uploaded_at|date:"d M Y" }}
+    at
+    {{ latest_resume.uploaded_at|time:"h:i A" }}
+</p>
             <div class="d-flex justify-content-center gap-2">
 
                 <a href="{{ latest_resume.resume.url }}"
@@ -392,62 +401,6 @@ body{
         <li>💼 5 new job recommendations available.</li>
         <li>🤖 AI chatbot session completed.</li>
     </ul>
-
-</div>
-
-</div> <!-- End .main -->
-    <!-- Quick Actions -->
-    <h4 class="mb-3">Quick Actions</h4>
-
-    <div class="row g-4 mb-4">
-
-        <div class="col-md-3">
-            <div class="action-card">
-                <i class="fas fa-file-alt fa-3x mb-3 text-primary"></i>
-                <h5>Resume Analyzer</h5>
-                <p>Improve your resume using AI.</p>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="action-card">
-                <i class="fas fa-robot fa-3x mb-3 text-success"></i>
-                <h5>AI Chatbot</h5>
-                <p>Ask career-related questions.</p>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="action-card">
-                <i class="fas fa-microphone fa-3x mb-3 text-warning"></i>
-                <h5>Interview Coach</h5>
-                <p>Practice mock interviews.</p>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="action-card">
-                <i class="fas fa-briefcase fa-3x mb-3 text-danger"></i>
-                <h5>Job Matcher</h5>
-                <p>Find suitable opportunities.</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Activity -->
-    <div class="activity">
-
-        <h4 class="mb-3">
-            Recent Activity
-        </h4>
-
-        <ul>
-            <li>✅ Resume analyzed successfully.</li>
-            <li>🎤 Mock interview completed.</li>
-            <li>💼 5 new job recommendations available.</li>
-            <li>🤖 AI chatbot session completed.</li>
-        </ul>
 
 </div>
 

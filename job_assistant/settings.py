@@ -108,3 +108,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 #file upload settings
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+#timezone settings
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'Asia/Kolkata'
+
+USE_I18N = True
+
+USE_TZ = True

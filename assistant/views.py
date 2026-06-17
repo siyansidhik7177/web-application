@@ -59,13 +59,15 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from .models import Resume
-
+import os
 
 def home(request):
     return render(request, 'home.html')
 
 
-@login_required
+
+
+
 @login_required
 def dashboard(request):
 
@@ -82,10 +84,20 @@ def dashboard(request):
         user=request.user
     ).last()
 
+    resume_name = None
+
+    if latest_resume:
+        resume_name = os.path.basename(
+            latest_resume.resume.name
+        )
+
     return render(
         request,
         'dashboard.html',
-        {'latest_resume': latest_resume}
+        {
+            'latest_resume': latest_resume,
+            'resume_name': resume_name
+        }
     )
 def auth_page(request):
     return render(request, 'login_registration.html')

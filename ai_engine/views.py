@@ -1,14 +1,6 @@
 from django.http import JsonResponse
 from .chatbot import get_response
 from .models import ChatHistory
-from django.shortcuts import render
-
-def chatbot_page(request):
-
-    return render(
-        request,
-        "chatbot.html"
-    )
 
 
 
@@ -17,31 +9,31 @@ def chatbot(request):
     message = request.GET.get("message")
 
 
-    if message:
-
-        answer = get_response(message)
-
-
-        ChatHistory.objects.create(
-
-            message=message,
-
-            response=answer
-
-        )
+    # Get previous conversations
+    history = ChatHistory.objects.all().order_by("-created_at")[:5]
 
 
-        return JsonResponse({
+    # Send message + history to Groq
+    answer = get_response(
+        message,
+        history
+    )
 
-            "user": message,
 
-            "answer": answer
+    # Save current conversation
+    ChatHistory.objects.create(
 
-        })
+        message=message,
+
+        response=answer
+
+    )
 
 
     return JsonResponse({
 
-        "error": "No message provided"
+        "user": message,
+
+        "answer": answer
 
     })

@@ -1,45 +1,63 @@
-import os
-
-from dotenv import load_dotenv
-from groq import Groq
+def ask_groq(message, history):
 
 
-load_dotenv()
+    messages = [
+
+        {
+            "role": "system",
+            "content":
+            """
+            You are an AI Career Assistant.
+
+            Help users with:
+            Resume
+            Interview preparation
+            Job search
+            Career guidance
+
+            Remember previous conversation context.
+            """
+        }
+
+    ]
 
 
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+    for chat in history:
+
+        messages.append(
+
+            {
+                "role":"user",
+                "content":chat.message
+            }
+
+        )
+
+        messages.append(
+
+            {
+                "role":"assistant",
+                "content":chat.response
+            }
+
+        )
 
 
+    messages.append(
 
-def ask_groq(message):
+        {
+            "role":"user",
+            "content":message
+        }
+
+    )
+
 
     response = client.chat.completions.create(
 
         model="llama-3.1-8b-instant",
 
-        messages=[
-
-            {
-                "role":"system",
-                "content":
-                """
-                You are an AI Career Assistant.
-                Help users with:
-                - Resume improvement
-                - Interview preparation
-                - Career guidance
-                - Job skills
-                """
-            },
-
-            {
-                "role":"user",
-                "content":message
-            }
-
-        ]
+        messages=messages
 
     )
 

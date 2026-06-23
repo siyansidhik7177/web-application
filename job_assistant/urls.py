@@ -59,7 +59,7 @@
 #     path('dashboard/', dashboard, name='dashboard'),
 # ]
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from django.contrib.auth import views as auth_views
 from assistant.views import home, dashboard, auth_page, register
 
@@ -69,6 +69,12 @@ from django.conf.urls.static import static
 urlpatterns = [
     # Admin
     path('admin/', admin.site.urls),
+
+    #ai
+    path(
+        "ai/",
+        include("ai_engine.urls")
+    ),
 
     # Home
     path('', home, name='home'),

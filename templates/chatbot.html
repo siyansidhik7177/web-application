@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+AI Career Assistant
+</title>
+
+
+<style>
+
+body{
+
+font-family: Arial;
+background:#f2f2f2;
+
+}
+
+
+.container{
+
+width:500px;
+margin:50px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+
+}
+
+
+input{
+
+width:75%;
+padding:10px;
+
+}
+
+
+button{
+
+padding:10px;
+
+}
+
+
+#chat{
+
+margin-top:20px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>
+🤖 AI Career Assistant
+</h2>
+
+
+<input 
+id="message"
+placeholder="Ask about resume, skills, interview">
+
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+
+<div id="chat"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+function sendMessage(){
+
+
+let message =
+document.getElementById("message").value;
+
+
+
+fetch(
+"/ai/chat/?message="+message
+)
+
+
+.then(response=>response.json())
+
+
+.then(data=>{
+
+
+document.getElementById("chat").innerHTML =
+
+"<b>You:</b> "
++ data.user
++
+"<br><br>"
++
+"<b>AI:</b> "
++ data.answer;
+
+
+});
+
+
+}
+
+
+</script>
+
+
+</body>
+
+
+</html>

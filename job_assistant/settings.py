@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'assistant',
+    'ai_engine',
 ]
 
 MIDDLEWARE = [

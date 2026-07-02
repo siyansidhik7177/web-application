@@ -2,13 +2,36 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-class ChatHistory(models.Model):
+class ChatSession(models.Model):
 
     user = models.ForeignKey(
         User,
+        on_delete=models.CASCADE
+    )
+
+    title = models.CharField(
+        max_length=200
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+class ChatHistory(models.Model):
+
+    session = models.ForeignKey(
+        ChatSession,
         on_delete=models.CASCADE,
-        null=True,
-        blank=True
+        related_name="messages"
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
     )
 
     message = models.TextField()
@@ -18,8 +41,3 @@ class ChatHistory(models.Model):
     created_at = models.DateTimeField(
         auto_now_add=True
     )
-
-
-    def __str__(self):
-
-        return self.message

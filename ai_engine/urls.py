@@ -1,19 +1,30 @@
 from django.urls import path
-from .views import chatbot, chatbot_page
-
+from . import views
 
 urlpatterns = [
 
-    
-
     path(
         "",
-        chatbot_page
+        views.new_chat,
+        name="new_chat"
     ),
 
     path(
-        "chat/",
-        chatbot
-    )
+        "new/",
+        views.new_chat,
+        name="new_chat"
+    ),
+
+    path(
+        "chat/<int:session_id>/",
+        views.chatbot_page,
+        name="chatbot_page"
+    ),
+
+    path(
+        "send/",
+        views.chatbot,
+        name="chatbot"
+    ),
 
 ]

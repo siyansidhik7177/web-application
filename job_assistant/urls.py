@@ -2,6 +2,7 @@
 from django.contrib import admin
 from django.urls import path
 from django.contrib.auth import views as auth_views
+from assistant import views
 from assistant.views import home, dashboard, auth_page, register
 from assistant.views import delete_user
 from django.conf import settings
@@ -25,6 +26,9 @@ urlpatterns = [
 
     # Auth Page
     path('auth/', auth_page, name='auth'),
+    
+    #chatbot
+    path("chatbot/new/", views.new_chat, name="new_chat"),
 
     # Login
     path(
@@ -73,7 +77,25 @@ path(
     "resume-analysis/",
     resume_analysis,
     name="resume_analysis"
-)
+),
+# Chatbot
+path(
+    "chatbot/new/",
+    views.new_chat,
+    name="new_chat"
+),
+
+path(
+    "chatbot/chat/<int:session_id>/",
+    views.chatbot_page,
+    name="chatbot_page"
+),
+
+path(
+    "chatbot/send/",
+    views.chatbot,
+    name="chatbot"
+),
 ]
 
 # Media files

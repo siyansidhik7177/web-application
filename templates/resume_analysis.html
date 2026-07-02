@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Resume Analysis</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+
+background:#f4f7fc;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+.glass-card{
+
+background:#fff;
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+transition:.3s;
+
+margin-bottom:25px;
+
+}
+
+.glass-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.score-circle{
+
+width:190px;
+
+height:190px;
+
+margin:auto;
+
+border-radius:50%;
+
+background:linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:white;
+
+box-shadow:0 15px 40px rgba(79,70,229,.4);
+
+}
+
+.score-circle h1{
+
+font-size:60px;
+
+margin:0;
+
+font-weight:700;
+
+}
+
+.score-circle small{
+
+font-size:22px;
+
+}
+
+.avatar{
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+background:linear-gradient(135deg,#4f46e5,#ec4899);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:38px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+.progress{
+
+height:12px;
+
+border-radius:20px;
+
+margin-top:25px;
+
+}
+
+.progress-bar{
+
+background:linear-gradient(90deg,#4f46e5,#7c3aed,#ec4899);
+
+}
+
+.badge{
+
+padding:10px 18px;
+
+border-radius:30px;
+
+font-size:15px;
+
+}.stats-card{
+
+background:white;
+
+border-radius:20px;
+
+padding:25px;
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.stats-card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.stats-icon{
+
+width:65px;
+
+height:65px;
+
+border-radius:18px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:28px;
+
+color:white;
+
+}
+
+.stats-card h3{
+
+margin:0;
+
+font-size:30px;
+
+font-weight:700;
+
+}
+
+.stats-card p{
+
+margin:0;
+
+color:#666;
+
+font-weight:500;
+
+}
+.skill-chip{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:8px;
+
+padding:12px 18px;
+
+margin:8px;
+
+border-radius:50px;
+
+color:white;
+
+font-weight:500;
+
+font-size:15px;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.skill-chip:hover{
+
+transform:translateY(-4px) scale(1.05);
+
+}
+
+.success-chip{
+
+background:#16a34a;
+
+}
+
+.danger-chip{
+
+background:#dc2626;
+
+}
+
+.warning-chip{
+
+background:#f59e0b;
+
+}
+
+.primary-chip{
+
+background:#2563eb;
+
+}
+.suggestion-card{
+
+background:#f8f9fa;
+
+padding:18px;
+
+border-radius:18px;
+
+transition:.3s;
+
+height:100%;
+
+border-left:5px solid #7c3aed;
+
+}
+
+.suggestion-card:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.suggestion-icon{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+background:linear-gradient(135deg,#4f46e5,#ec4899);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:white;
+
+font-size:18px;
+
+}
+
+.btn{
+
+padding:12px 28px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-4px);
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="fas fa-brain text-primary"></i>
+                Resume Intelligence
+            </h2>
+
+            <p class="text-muted">
+                AI-powered Resume Analysis & ATS Report
+            </p>
+        </div>
+
+        <div>
+
+            <a href="{% url 'dashboard' %}"
+               class="btn btn-outline-primary rounded-pill">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- TOP SECTION -->
+
+    <div class="row g-4">
+
+        <!-- ATS SCORE -->
+
+        <div class="col-lg-4">
+
+            <div class="glass-card text-center">
+
+                <h5 class="fw-bold mb-4">
+
+                    ATS SCORE
+
+                </h5>
+
+                <div class="score-circle">
+
+                    <h1>
+
+                        {{ analysis.ats_score }}
+
+                        <small>%</small>
+
+                    </h1>
+
+                </div>
+
+                <div class="progress mt-4">
+
+                    <div class="progress-bar"
+
+                         style="width:{{ analysis.ats_score }}%">
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    {% if analysis.ats_score >= 80 %}
+
+                        <span class="badge bg-success">
+
+                            Excellent Resume
+
+                        </span>
+
+                    {% elif analysis.ats_score >= 60 %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Good Resume
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+
+                            Needs Improvement
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Candidate -->
+
+        <div class="col-lg-8">
+
+            <div class="glass-card">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="avatar">
+
+                        {{ parsed.name|slice:":1" }}
+
+                    </div>
+
+                    <div class="ms-4">
+
+                        <h2>
+
+                            {{ parsed.name }}
+
+                        </h2>
+
+                        <p class="text-muted">
+
+                            Resume analyzed successfully
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <p>
+
+                            <i class="fas fa-envelope text-primary me-2"></i>
+
+                            {{ parsed.email }}
+
+                        </p>
+
+                        <p>
+
+                            <i class="fas fa-phone text-success me-2"></i>
+
+                            {{ parsed.phone }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p>
+
+                            <i class="fab fa-linkedin text-info me-2"></i>
+
+                            {{ parsed.linkedin }}
+
+                        </p>
+
+                        <p>
+
+                            <i class="fab fa-github me-2"></i>
+
+                            {{ parsed.github }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NEXT PART WILL START HERE -->
+     <!-- Statistics Cards -->
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="stats-card">
+
+            <div class="stats-icon bg-primary">
+
+                <i class="fas fa-code"></i>
+
+            </div>
+
+            <div>
+
+                <h3>{{ parsed.skills|length }}</h3>
+
+                <p>Skills Found</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="stats-card">
+
+            <div class="stats-icon bg-success">
+
+                <i class="fas fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>{{ analysis.suggestions|length }}</h3>
+
+                <p>Suggestions</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="stats-card">
+
+            <div class="stats-icon bg-warning">
+
+                <i class="fas fa-briefcase"></i>
+
+            </div>
+
+            <div>
+
+                <h3>{{ analysis.recommended_roles|length }}</h3>
+
+                <p>Recommended Roles</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="stats-card">
+
+            <div class="stats-icon bg-danger">
+
+                <i class="fas fa-chart-line"></i>
+
+            </div>
+
+            <div>
+
+                <h3>{{ analysis.ats_score }}%</h3>
+
+                <p>ATS Rating</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- AI Summary -->
+
+<div class="glass-card mt-4">
+
+    <h3 class="mb-4">
+
+        <i class="fas fa-robot text-primary"></i>
+
+        AI Resume Summary
+
+    </h3>
+
+    <p class="lead">
+
+        {{ analysis.summary }}
+
+    </p>
+
+</div>
+<!-- Strengths & Weaknesses -->
+
+<div class="row g-4 mt-2">
+
+    <!-- Strengths -->
+
+    <div class="col-lg-6">
+
+        <div class="glass-card">
+
+            <h3 class="mb-4">
+
+                <i class="fas fa-circle-check text-success"></i>
+
+                Strengths
+
+            </h3>
+
+            {% for strength in analysis.strengths %}
+
+                <span class="skill-chip success-chip">
+
+                    <i class="fas fa-check"></i>
+
+                    {{ strength }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Weaknesses -->
+
+    <div class="col-lg-6">
+
+        <div class="glass-card">
+
+            <h3 class="mb-4">
+
+                <i class="fas fa-circle-xmark text-danger"></i>
+
+                Weaknesses
+
+            </h3>
+
+            {% for weakness in analysis.weaknesses %}
+
+                <span class="skill-chip danger-chip">
+
+                    <i class="fas fa-times"></i>
+
+                    {{ weakness }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+    <div class="glass-card">
+
+    <h3 class="mb-4">
+
+        <i class="fas fa-triangle-exclamation text-warning"></i>
+
+        Missing Skills
+
+    </h3>
+
+    {% for skill in analysis.missing_skills %}
+
+        <span class="skill-chip warning-chip">
+
+            <i class="fas fa-plus"></i>
+
+            {{ skill }}
+
+        </span>
+
+    {% endfor %}
+
+</div>
+<div class="glass-card">
+
+    <h3 class="mb-4">
+
+        <i class="fas fa-briefcase text-primary"></i>
+
+        Recommended Roles
+
+    </h3>
+
+    {% for role in analysis.recommended_roles %}
+
+        <span class="skill-chip primary-chip">
+
+            <i class="fas fa-user-tie"></i>
+
+            {{ role }}
+
+        </span>
+
+    {% endfor %}
+
+</div>
+
+</div>
+<!-- AI Suggestions -->
+
+<div class="glass-card">
+
+    <div class="d-flex align-items-center mb-4">
+
+        <div class="stats-icon bg-warning">
+
+            <i class="fas fa-lightbulb"></i>
+
+        </div>
+
+        <div class="ms-3">
+
+            <h3 class="mb-0">
+
+                AI Recommendations
+
+            </h3>
+
+            <small class="text-muted">
+
+                Personalized improvements for your resume
+
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        {% for suggestion in analysis.suggestions %}
+
+        <div class="col-md-6 mb-3">
+
+            <div class="suggestion-card">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="suggestion-icon">
+
+                        <i class="fas fa-check"></i>
+
+                    </div>
+
+                    <div class="ms-3">
+
+                        {{ suggestion }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+<!-- Action Buttons -->
+
+<div class="glass-card text-center">
+
+    <h4 class="mb-4">
+
+        Next Actions
+
+    </h4>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+
+        <button
+            onclick="window.print()"
+            class="btn btn-lg btn-primary rounded-pill">
+
+            <i class="fas fa-print"></i>
+
+            Download PDF
+
+        </button>
+
+
+        <a href="{% url 'resume_analysis' %}"
+
+           class="btn btn-lg btn-warning rounded-pill">
+
+            <i class="fas fa-rotate"></i>
+
+            Analyze Again
+
+        </a>
+
+        <a href="{% url 'dashboard' %}"
+
+           class="btn btn-lg btn-dark rounded-pill">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+
+</body>
+
+</html>
